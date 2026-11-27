@@ -120,10 +120,3 @@ hab = cc.groupby("tipo_habitacion")["Monto"].sum().sort_values(ascending=False).
 st.plotly_chart(px.bar(hab, x="tipo_habitacion", y="Monto", labels={"Monto": "USD"},
                        text_auto=".2s"), use_container_width=True)
 
-# ======================= ADVERTENCIA DE CALIDAD =======================
-st.header("Advertencias de calidad de datos")
-st.warning(
-    "Las fechas de ConsumoHotel (2005 a 2014) no coinciden con las de CheckInHotel (2025). "
-    "Los consumos no pueden ocurrir antes de la llegada, así que la relación temporal entre "
-    "llegada y consumo no es confiable. El análisis trata cada consumo como ligado a su ReservaID."
-)
